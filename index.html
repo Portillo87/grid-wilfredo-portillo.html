@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UrbanStyle – Home</title>
+
+    <!-- Bootstrap 5 (solo el CSS, suficiente para estilos y grid) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+
+    <!-- Google Fonts: -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome: -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        /* Colores de marca  */
+        --brand: #0d6efd;
+        --brand-2: #6f42c1;
+      }
+
+      /* Tipografía del sitio */
+      body {
+        font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto,
+          "Helvetica Neue", Arial, "Noto Sans";
+        background: #f8f9fa;
+      }
+
+      /* Pequeño ajuste visual del logo en navbar */
+      .navbar-brand b {
+        letter-spacing: 0.3px;
+      }
+
+      /* Hero con imagen de fondo y degradado encima */
+      .hero {
+        background: linear-gradient(
+            120deg,
+            rgba(13, 110, 253, 0.75),
+            rgba(111, 66, 193, 0.7)
+          ),
+          url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop");
+        background-size: cover;
+        background-position: center;
+        min-height: 50vh;
+        /* altura razonable para portada */
+      }
+
+      /* Tarjetas: animación suave al pasar el mouse */
+      .card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 0.75rem 1.25rem rgba(0, 0, 0, 0.08);
+      }
+
+      /* Imágenes de tarjetas uniformes (mismo alto sin deformar) */
+      .card-img-top {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        /* proporción en desktop */
+        object-fit: cover;
+        /* recorta sin deformar */
+        object-position: center;
+        border-top-left-radius: 0.5rem;
+        border-top-right-radius: 0.5rem;
+      }
+
+      @media (max-width: 576px) {
+        .card-img-top {
+          aspect-ratio: 1 / 1;
+        }
+
+        /* cuadradas en móvil */
+      }
+
+      /* Footer con degradado de marca */
+      footer {
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ===== HEADER (col-12) ===== -->
+    <!-- Usamos navbar de Bootstrap con menú hamburguesa -->
+    <header>
+      <nav
+        class="navbar navbar-expand-lg navbar-dark"
+        style="
+          background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        "
+      >
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="#">
+            <i class="fa-solid fa-shirt me-2"></i><b>UrbanStyle</b>
+          </a>
+
+          <!-- Botón hamburguesa (visible en móvil) -->
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#nav"
+            aria-controls="nav"
+            aria-expanded="false"
+            aria-label="Abrir menú"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <!-- Menú colapsable -->
+          <div id="nav" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a class="nav-link active" href="#">Inicio</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="#">Hombre</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Mujer</a></li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Accesorios</a>
+              </li>
+              <li class="nav-item">
+                <a class="btn btn-light btn-sm ms-lg-2" href="#">Ofertas</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ===== MAIN (grid con 2 columnas: col-md-8 y col-md-4) ===== -->
+    <main class="container my-5">
+      <div class="row g-4">
+        <!-- Columna principal -->
+        <div class="col-12 col-md-8">
+          <!-- Hero -->
+          <section
+            class="hero rounded-3 d-flex align-items-center p-4 p-md-5 text-white mb-4"
+          >
+            <div class="w-100">
+              <h1 class="display-5 fw-bold">
+                Nueva temporada <span class="text-warning">UrbanStyle</span>
+              </h1>
+              <p class="lead mb-4">
+                Prendas cómodas, versátiles y listas para tu día a día.
+              </p>
+              <div class="d-flex gap-3">
+                <a class="btn btn-light btn-lg" href="#"
+                  ><i class="fa-solid fa-bag-shopping me-2"></i>Comprar ahora</a
+                >
+                <a class="btn btn-outline-light btn-lg" href="#"
+                  ><i class="fa-regular fa-images me-2"></i>Ver lookbook</a
+                >
+              </div>
+            </div>
+          </section>
+
+          <!-- Productos destacados -->
+          <section aria-labelledby="prod-title">
+            <h2 id="prod-title" class="fw-bold mb-3">Productos destacados</h2>
+
+            <div class="row g-3">
+              <div class="col-12 col-sm-6 col-md-3">
+                <article class="card h-100">
+                  <img
+                    class="card-img-top"
+                    loading="lazy"
+                    src="https://i.pinimg.com/1200x/6d/9c/b7/6d9cb72544fec7a94e9b769f166a60b8.jpg"
+                    alt="Camisa urbana blanca colgada"
+                  />
+                  <div class="card-body text-center">
+                    <h3 class="h6 fw-bold mb-1">Camisa Urbana</h3>
+                    <p class="small text-muted mb-2">Algodón 100% orgánico</p>
+                    <p class="fw-bold text-primary mb-3">$29.99</p>
+                    <a class="btn btn-outline-dark btn-sm" href="#"
+                      >Ver detalles</a
+                    >
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-12 col-sm-6 col-md-3">
+                <article class="card h-100">
+                  <img
+                    class="card-img-top"
+                    loading="lazy"
+                    src="https://i.pinimg.com/1200x/06/06/fd/0606fdcfed35a85fd10aa35d7aead4ba.jpg"
+                    alt="Pantalón cargo beige"
+                  />
+                  <div class="card-body text-center">
+                    <h3 class="h6 fw-bold mb-1">Pantalón cargo</h3>
+                    <p class="small text-muted mb-2">Secado rápido</p>
+                    <p class="fw-bold text-primary mb-3">$39.50</p>
+                    <a class="btn btn-outline-dark btn-sm" href="#"
+                      >Ver detalles</a
+                    >
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-12 col-sm-6 col-md-3">
+                <article class="card h-100">
+                  <img
+                    class="card-img-top"
+                    loading="lazy"
+                    src="https://i.pinimg.com/1200x/bf/e0/1b/bfe01ba6d27f700a9d85c31f7314bf8d.jpg"
+                    alt="Zapatillas deportivas urbanas"
+                  />
+                  <div class="card-body text-center">
+                    <h3 class="h6 fw-bold mb-1">Sneakers Urban</h3>
+                    <p class="small text-muted mb-2">Comodidad todo el día</p>
+                    <p class="fw-bold text-primary mb-3">$59.00</p>
+                    <a class="btn btn-outline-dark btn-sm" href="#"
+                      >Ver detalles</a
+                    >
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-12 col-sm-6 col-md-3">
+                <article class="card h-100">
+                  <img
+                    class="card-img-top"
+                    loading="lazy"
+                    src="https://i.pinimg.com/1200x/a3/90/17/a39017ca77719b2274c17aa53d96ea6c.jpg"
+                    alt="Chaqueta moderna verde"
+                  />
+                  <div class="card-body text-center">
+                    <h3 class="h6 fw-bold mb-1">Chaqueta moderna</h3>
+                    <p class="small text-muted mb-2">Corte clásico</p>
+                    <p class="fw-bold text-primary mb-3">$69.90</p>
+                    <a class="btn btn-outline-dark btn-sm" href="#"
+                      >Ver detalles</a
+                    >
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Columna secundaria -->
+        <aside class="col-12 col-md-4">
+          <!-- Promo / Newsletter -->
+          <section
+            class="p-4 rounded-3 mb-4 text-white"
+            style="
+              background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            "
+          >
+            <h2 class="h4 fw-bold mb-3">
+              <i class="fa-solid fa-gift me-2"></i>20% en tu primera compra
+            </h2>
+            <p class="mb-3">
+              Suscríbete y recibe un cupón. Válido en artículos seleccionados.
+            </p>
+
+            <!-- Formulario simple -->
+            <form class="input-group">
+              <label class="visually-hidden" for="email">Correo</label>
+              <input
+                id="email"
+                type="email"
+                class="form-control"
+                placeholder="tu@correo.com"
+                required
+              />
+              <button class="btn btn-light" type="submit">
+                Quiero mi cupón
+              </button>
+            </form>
+          </section>
+
+          <!-- Nuestras ventajas -->
+          <section class="border rounded-3 p-4 bg-white">
+            <h2 class="h5 fw-bold mb-3">Ventajas UrbanStyle</h2>
+            <ul class="list-unstyled mb-0">
+              <li class="mb-2">
+                <i class="fa-solid fa-truck-fast text-primary me-2"></i>Contamos
+                con envío a todo El Salvador
+              </li>
+              <li class="mb-2">
+                <i class="fa-solid fa-rotate-left text-primary me-2"></i
+                >Devoluciones fáciles
+              </li>
+              <li class="mb-0">
+                <i class="fa-solid fa-shield-halved text-primary me-2"></i>Pago
+                seguro
+              </li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ===== FOOTER (col-12) ===== -->
+    <footer class="text-white py-5">
+      <div class="container">
+        <div class="row gy-3 align-items-center">
+          <div class="col-12 col-lg-6 text-center text-lg-start">
+            <h3 class="h4 fw-bold mb-1">
+              <i class="fa-solid fa-shirt me-2"></i>UrbanStyle
+            </h3>
+            <p class="mb-0 small">
+              © 2025 UrbanStyle · Todos los derechos reservados
+            </p>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div
+              class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-end"
+            >
+              <a
+                class="btn btn-outline-light btn-sm"
+                href="#"
+                aria-label="Abrir Instagram"
+                >Instagram</a
+              >
+              <a
+                class="btn btn-outline-light btn-sm"
+                href="#"
+                aria-label="Abrir Facebook"
+                >Facebook</a
+              >
+              <a
+                class="btn btn-outline-light btn-sm"
+                href="tel:+50326607238"
+                aria-label="Llamar al 2660-7238"
+              >
+                <i class="fa-solid fa-phone me-1"></i>Llámenos 2660-7238
+              </a>
+              <a
+                class="btn btn-outline-light btn-sm"
+                href="https://wa.me/50375167238"
+                target="_blank"
+                aria-label="Chatear por WhatsApp"
+              >
+                <i class="fa-brands fa-whatsapp me-1"></i>WhatsApp
+              </a>
+              <a
+                class="btn btn-outline-light btn-sm"
+                href="#"
+                aria-label="Ir a soporte"
+                >Soporte</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
